@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="padding: 2rem 1rem; max-width: 800px;">
+  <!-- 페이지 헤더 -->
+  <div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: bold; color: var(--foreground); margin-bottom: 0.5rem;">
+      북클럽 글 작성
+    </h1>
+    <p style="color: var(--muted-foreground);">다른 독서가들과 나누고 싶은 이야기를 작성해보세요</p>
+  </div>
+
+  <!-- 글 작성 폼 -->
+  <div class="card">
+    <div class="card-content">
+      <form action="/bookclub/write" method="POST">
+        <div class="form-group">
+          <label for="title" class="form-label">제목</label>
+          <input type="text" id="title" name="title" class="form-input" required 
+                 placeholder="북클럽 모임의 제목을 입력하세요">
+        </div>
+
+        <div class="form-group">
+          <label for="content" class="form-label">내용</label>
+          <textarea id="content" name="content" class="form-input form-textarea" required 
+                    placeholder="책에 대한 소개, 모임 방식, 토론하고 싶은 주제 등을 자유롭게 작성해주세요"
+                    style="min-height: 300px;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <a href="/bookclub" class="btn btn-outline">취소</a>
+          <button type="submit" class="btn btn-primary">게시글 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 작성 가이드 -->
+  <div class="card" style="margin-top: 1.5rem;">
+    <div class="card-content">
+      <h3 style="font-weight: 600; margin-bottom: 1rem; color: var(--foreground);">
+        📝 북클럽 글 작성 가이드
+      </h3>
+      <ul style="color: var(--muted-foreground); line-height: 1.6; padding-left: 1.5rem;">
+        <li>읽고 싶은 책의 제목과 작가를 명시해주세요</li>
+        <li>어떤 방식으로 모임을 진행할지 설명해주세요 (온라인/오프라인, 주기 등)</li>
+        <li>토론하고 싶은 주제나 관심 있는 부분을 적어주세요</li>
+        <li>참여 조건이나 예상 인원을 적어주시면 좋습니다</li>
+        <li>서로 존중하고 배려하는 마음으로 작성해주세요</li>
+      </ul>
+    </div>
+  </div>
+</div>

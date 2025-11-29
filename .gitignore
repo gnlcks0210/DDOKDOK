@@ -1,0 +1,80 @@
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.npm/
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Vite / Next / React
+/.turbo
+/.parcel-cache
+/.next
+/out
+/public/build
+
+# Certificates and keys
+*.pem
+*.key
+*.crt
+
+# Database
+*.sqlite
+*.sqlite3
+/db.sqlite
+
+# OneDrive temporary
+~$*
+
+# Misc
+coverage/
+.cache/
+
+# If you have build artifacts
+dist/
+build/
+
+# Ignore local env for backend 2
+backend 2/node_modules/
+backend 2/.env
+
+# Ignore server node_modules
+server/node_modules/
+
+# Ignore compiled frontend
+DDOKDOK/node_modules/
+DDOKDOK/dist/
+
+# Ignore user-specific files
+*.bak
+*.swp
+
+# End of file

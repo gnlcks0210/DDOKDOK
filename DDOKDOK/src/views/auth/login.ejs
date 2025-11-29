@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background-color: var(--background);">
+    <div class="card" style="width: 100%; max-width: 400px; margin: 1rem;">
+      <div class="card-content">
+        <!-- 로고 -->
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+            <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span class="logo-text">똑독</span>
+          </div>
+          <h1 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">로그인</h1>
+          <p class="text-muted" style="font-size: 0.875rem;">똑독에 오신 것을 환영합니다</p>
+        </div>
+
+        <!-- 에러 메시지 -->
+        <% if (error) { %>
+          <div style="background-color: #fee2e2; color: #dc2626; padding: 0.75rem; border-radius: var(--radius); margin-bottom: 1rem; font-size: 0.875rem;">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <!-- 로그인 폼 -->
+        <form action="/auth/login" method="POST">
+          <div class="form-group">
+            <label for="email" class="form-label">이메일</label>
+            <input type="email" id="email" name="email" class="form-input" required placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">비밀번호</label>
+            <input type="password" id="password" name="password" class="form-input" required placeholder="비밀번호를 입력하세요">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+            로그인
+          </button>
+        </form>
+
+        <!-- 회원가입 링크 -->
+        <div style="text-align: center;">
+          <p class="text-muted" style="font-size: 0.875rem;">
+            계정이 없으신가요? 
+            <a href="/auth/register" style="color: var(--primary); text-decoration: none;">회원가입</a>
+          </p>
+        </div>
+
+        <!-- 테스트 계정 안내 -->
+        <div style="margin-top: 1.5rem; padding: 0.75rem; background-color: var(--accent); border-radius: var(--radius);">
+          <p style="font-size: 0.75rem; color: var(--muted-foreground); text-align: center;">
+            <strong>테스트 계정:</strong><br>
+            이메일: test@example.com<br>
+            비밀번호: 123456
+          </p>
+        </div>
+
+        <!-- 메인 페이지로 돌아가기 -->
+        <div style="text-align: center; margin-top: 1rem;">
+          <a href="/" style="color: var(--muted-foreground); text-decoration: none; font-size: 0.875rem;">
+            ← 메인 페이지로 돌아가기
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+-- 1) 회원 (회원)
+CREATE TABLE 회원 (
+    회원ID          INT AUTO_INCREMENT PRIMARY KEY COMMENT '회원 고유 ID',
+    이메일          VARCHAR(100) NOT NULL UNIQUE   COMMENT '이메일 (로그인 ID)',
+    비밀번호        VARCHAR(100) NOT NULL          COMMENT '비밀번호',
+    닉네임          VARCHAR(30)  NOT NULL          COMMENT '닉네임',
+    프로필이미지    VARCHAR(255)                   COMMENT '프로필 이미지 경로',
+    생성일          DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '가입일',
+    수정일          DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '정보 수정일'
+) COMMENT='회원 정보 테이블';
+
+
+-- 2) 게시글 (게시글)
+CREATE TABLE 게시글 (
+    게시글ID        INT AUTO_INCREMENT PRIMARY KEY COMMENT '게시글 고유 ID',
+    회원ID          INT NOT NULL                   COMMENT '작성자 회원ID',
+    제목            VARCHAR(100) NOT NULL          COMMENT '글 제목',
+    내용            TEXT NOT NULL                  COMMENT '글 내용',
+    별점            INT                            COMMENT '별점 (리뷰인 경우)',
+    작성일          DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '작성 시간',
+    수정일          DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '수정 시간',
+
+    -- 외래키: 회원이 삭제되면 작성한 글도 삭제
+    CONSTRAINT fk_게시글_회원 FOREIGN KEY (회원ID) 
+    REFERENCES 회원 (회원ID) ON DELETE CASCADE
+) COMMENT='게시글 정보 테이블';
+
+
+-- 3) 댓글 (댓글)
+CREATE TABLE 댓글 (
+    댓글ID          INT AUTO_INCREMENT PRIMARY KEY COMMENT '댓글 고유 ID',
+    게시글ID        INT NOT NULL                   COMMENT '원문 게시글ID',
+    회원ID          INT NOT NULL                   COMMENT '작성자 회원ID',
+    내용            TEXT NOT NULL                  COMMENT '댓글 내용',
+    작성일          DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '작성 시간',
+    수정일          DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '수정 시간',
+
+    -- 외래키 연결
+    CONSTRAINT fk_댓글_게시글 FOREIGN KEY (게시글ID) 
+    REFERENCES 게시글 (게시글ID) ON DELETE CASCADE,
+    CONSTRAINT fk_댓글_회원 FOREIGN KEY (회원ID) 
+    REFERENCES 회원 (회원ID) ON DELETE CASCADE
+) COMMENT='댓글 정보 테이블';
+
+
+-- 4) 좋아요 (좋아요)
+CREATE TABLE 좋아요 (
+    좋아요ID        INT AUTO_INCREMENT PRIMARY KEY COMMENT '좋아요 고유 ID',
+    게시글ID        INT NOT NULL                   COMMENT '대상 게시글ID',
+    회원ID          INT NOT NULL                   COMMENT '좋아요 누른 회원ID',
+    생성일          DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '좋아요 누른 시간',
+
+    -- 외래키 연결
+    CONSTRAINT fk_좋아요_게시글 FOREIGN KEY (게시글ID) 
+    REFERENCES 게시글 (게시글ID) ON DELETE CASCADE,
+    CONSTRAINT fk_좋아요_회원 FOREIGN KEY (회원ID) 
+    REFERENCES 회원 (회원ID) ON DELETE CASCADE,
+
+    -- 중복 방지: 한 회원이 한 게시글에 좋아요는 한 번만 가능
+    UNIQUE KEY uk_좋아요_게시글_회원 (게시글ID, 회원ID)
+) COMMENT='좋아요 정보 테이블';

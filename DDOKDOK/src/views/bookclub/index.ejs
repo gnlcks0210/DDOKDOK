@@ -1,0 +1,67 @@
+<%- include('../partials/header', { currentPage: 'bookclub' }) %>
+
+<div class="container" style="padding: 2rem 1rem;">
+  <!-- 페이지 헤더 -->
+  <div style="display: flex; align-items: center; justify-content: between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 2rem; font-weight: bold; color: var(--foreground); margin-bottom: 0.5rem;">
+        북클럽 게시판
+      </h1>
+      <p style="color: var(--muted-foreground);">다른 독서가들과 함께 책에 대한 이야기를 나눠보세요</p>
+    </div>
+    <% if (isLoggedIn) { %>
+      <a href="/bookclub/write" class="btn btn-primary">
+        글 작성하기
+      </a>
+    <% } %>
+  </div>
+
+  <!-- 게시글 목록 -->
+  <div style="display: grid; gap: 1rem;">
+    <% posts.forEach(post => { %>
+      <div class="card" onclick="location.href='/bookclub/<%= post.id %>'" style="cursor: pointer;">
+        <div class="card-content">
+          <div style="display: flex; align-items: start; justify-content: between; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.125rem; font-weight: 600; flex: 1; margin-right: 1rem;">
+              <%= post.title %>
+            </h2>
+            <div class="post-stats">
+              <div class="stat-item">
+                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+                <span><%= post.comments %></span>
+              </div>
+              <div class="stat-item">
+                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                <span><%= post.likes %></span>
+              </div>
+            </div>
+          </div>
+          
+          <p style="color: var(--muted-foreground); margin-bottom: 1rem; line-height: 1.5;">
+            <%= post.content %>
+          </p>
+          
+          <div class="post-meta">
+            <span><%= post.author %></span>
+            <span><%= post.time %></span>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <div style="text-align: center; padding: 3rem; color: var(--muted-foreground);">
+      <p>아직 게시글이 없습니다.</p>
+      <% if (isLoggedIn) { %>
+        <a href="/bookclub/write" class="btn btn-primary" style="margin-top: 1rem;">
+          첫 번째 글을 작성해보세요
+        </a>
+      <% } %>
+    </div>
+  <% } %>
+</div>

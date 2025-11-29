@@ -1,0 +1,126 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="padding: 2rem 1rem; max-width: 800px;">
+  <!-- 페이지 헤더 -->
+  <div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: bold; color: var(--foreground); margin-bottom: 0.5rem;">
+      리뷰 작성
+    </h1>
+    <p style="color: var(--muted-foreground);">읽은 책에 대한 솔직한 리뷰를 작성해보세요</p>
+  </div>
+
+  <!-- 리뷰 작성 폼 -->
+  <div class="card">
+    <div class="card-content">
+      <form action="/review/write" method="POST">
+        <div class="form-group">
+          <label for="title" class="form-label">책 제목</label>
+          <input type="text" id="title" name="title" class="form-input" required 
+                 placeholder="예: 《82년생 김지영》">
+        </div>
+
+        <div class="form-group">
+          <label for="rating" class="form-label">별점</label>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+            <div class="rating-input" style="display: flex; gap: 0.25rem;">
+              <% for (let i = 1; i <= 5; i++) { %>
+                <label style="cursor: pointer;">
+                  <input type="radio" name="rating" value="<%= i %>" style="display: none;" <%= i === 5 ? 'checked' : '' %>>
+                  <svg class="star rating-star" data-rating="<%= i %>" style="width: 1.5rem; height: 1.5rem; color: #d1d5db; transition: color 0.2s;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                  </svg>
+                </label>
+              <% } %>
+            </div>
+            <span id="rating-text" style="color: var(--muted-foreground); margin-left: 0.5rem;">5점</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="summary" class="form-label">한줄 요약</label>
+          <input type="text" id="summary" name="summary" class="form-input" required 
+                 placeholder="이 책을 한 줄로 요약한다면?">
+        </div>
+
+        <div class="form-group">
+          <label for="content" class="form-label">상세 리뷰</label>
+          <textarea id="content" name="content" class="form-input form-textarea" 
+                    placeholder="책에 대한 자세한 생각과 느낌을 자유롭게 작성해주세요"
+                    style="min-height: 300px;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <a href="/review" class="btn btn-outline">취소</a>
+          <button type="submit" class="btn btn-primary">리뷰 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 작성 가이드 -->
+  <div class="card" style="margin-top: 1.5rem;">
+    <div class="card-content">
+      <h3 style="font-weight: 600; margin-bottom: 1rem; color: var(--foreground);">
+        ⭐ 리뷰 작성 가이드
+      </h3>
+      <ul style="color: var(--muted-foreground); line-height: 1.6; padding-left: 1.5rem;">
+        <li>책 제목은 《》 기호를 사용해서 명확하게 표시해주세요</li>
+        <li>별점은 정직하게 평가해주세요 (1점: 매우 나쁨 ~ 5점: 매우 좋음)</li>
+        <li>한줄 요약은 다른 독자들이 빠르게 이해할 수 있도록 간결하게 작성해주세요</li>
+        <li>상세 리뷰에는 책의 핵심 내용, 인상 깊었던 부분, 아쉬웠던 점 등을 포함해주세요</li>
+        <li>스포일러가 있다면 미리 표시해주세요</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+// 별점 선택 기능
+document.addEventListener('DOMContentLoaded', function() {
+  const stars = document.querySelectorAll('.rating-star');
+  const ratingText = document.getElementById('rating-text');
+  const ratingTexts = ['1점', '2점', '3점', '4점', '5점'];
+  
+  // 초기 상태 설정 (5점 선택됨)
+  updateStars(5);
+  
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      const rating = parseInt(this.dataset.rating);
+      updateStars(rating);
+      
+      // 라디오 버튼 선택
+      const radioButton = this.parentElement.querySelector('input[type="radio"]');
+      radioButton.checked = true;
+      
+      // 텍스트 업데이트
+      ratingText.textContent = ratingTexts[rating - 1];
+    });
+    
+    star.addEventListener('mouseenter', function() {
+      const rating = parseInt(this.dataset.rating);
+      updateStars(rating);
+    });
+  });
+  
+  // 마우스가 별점 영역을 벗어날 때 선택된 별점으로 되돌리기
+  document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+    const checkedRating = document.querySelector('input[name="rating"]:checked');
+    if (checkedRating) {
+      updateStars(parseInt(checkedRating.value));
+    }
+  });
+  
+  function updateStars(rating) {
+    stars.forEach((star, index) => {
+      if (index < rating) {
+        star.style.color = '#fbbf24';
+        star.style.fill = 'currentColor';
+      } else {
+        star.style.color = '#d1d5db';
+        star.style.fill = 'none';
+      }
+    });
+  }
+});
+</script>

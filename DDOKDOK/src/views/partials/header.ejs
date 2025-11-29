@@ -1,0 +1,65 @@
+<%
+  const currentPage = locals.currentPage || '';
+  const hideSearch = ['bookclub', 'reviews'].includes(currentPage);
+%>
+
+<header class="header">
+  <div class="container header-content">
+    <!-- 로고 -->
+    <div class="logo" onclick="location.href='/'">
+      <!-- 책 아이콘 SVG -->
+      <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+      </svg>
+      <span class="logo-text">똑독</span>
+    </div>
+
+    <% if (!hideSearch) { %>
+    <!-- 검색창 (데스크탑) -->
+    <div class="search-container">
+      <div class="search-wrapper">
+        <!-- 검색 아이콘 SVG -->
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input type="text" class="search-input" placeholder="책 제목, 작가명으로 검색...">
+      </div>
+    </div>
+    <% } %>
+
+    <!-- 프로필/로그인 버튼 -->
+    <div class="flex items-center gap-2">
+      <% if (isLoggedIn) { %>
+        <a href="/user/mypage" class="btn btn-ghost btn-sm">
+          <!-- 사용자 아이콘 SVG -->
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+          <span class="hidden sm:inline">마이페이지</span>
+        </a>
+        <form action="/auth/logout" method="POST" style="display: inline;">
+          <button type="submit" class="btn btn-outline btn-sm">로그아웃</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login" class="btn btn-ghost btn-icon">
+          <!-- 사용자 아이콘 SVG -->
+          <svg class="icon-lg text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+        </a>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (!hideSearch) { %>
+  <!-- 모바일 검색창 -->
+  <div class="mobile-search">
+    <div class="search-wrapper">
+      <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input type="text" class="search-input" placeholder="책 제목, 작가명으로 검색...">
+    </div>
+  </div>
+  <% } %>
+</header>
